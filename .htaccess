@@ -1,6 +1,8 @@
-<IfModule authz_core_module>
-	Require all denied
-</IfModule>
-<IfModule !authz_core_module>
-	Deny from all
+# Menghilangkan "index.php" dari URL CodeIgniter 3
+# Contoh: localhost/folder/index.php/pengeluaran  ->  localhost/folder/pengeluaran
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^(.*)$ index.php/$1 [L]
 </IfModule>
